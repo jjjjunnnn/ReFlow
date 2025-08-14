@@ -1,0 +1,45 @@
+experiment:
+  name: exp_005_reflow
+  save_dir: /home/intern6/T1FlAIR/experiments
+
+model:
+  input_channels: 1
+  output_channels: 1
+
+training:
+  in_chans: 1
+  out_chans: 1
+  time_emb_dim: 128
+  chans: 64
+  num_pool_layers: 5
+  time_steps: 1000
+  sampling_steps: 20
+  init_time: 0
+  batch_size: 6
+  learning_rate: 0.0001
+  num_epochs: 150
+  start_epoch: 0
+  validation_interval: 1
+  checkpoint_interval: 3
+  patience: 10
+  training_log_step: 400
+  num_workers: 4
+  shuffle: True
+  do_augmentation: True
+  sampling_steps_for_reflow: 200
+data:
+  path: /fast_storage/intern6/slices
+  
+  T1_start_word: normalized_t1
+  FLAIR_start_word: normalized_flair
+  rf_start_word: RF
+  T1_mask_start_word: T1_mask
+  FLAIR_mask_start_word: T1_mask
+  split:
+    train: 700
+    validation: 100
+    test: 100
+    # train: 10
+    # validation: 3
+    # test: 3
+  image_path: /home/intern6/T1FlAIR/image
